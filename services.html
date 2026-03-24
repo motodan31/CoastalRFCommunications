@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services | Coastal RF Communications</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--sand:#f5f0e4;--sand-dark:#e6dfc8;--ocean:#1a6fa8;--ocean-dark:#0f4d7a;--ocean-deep:#0b3555;--ocean-light:#e8f2fa;--gold:#f5c842;--driftwood:#7a6a55;--ink:#1c2b3a;--white:#ffffff;--text:#2e2418;--muted:#7a6a55;--border:#cdc5b0;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--sand);color:var(--text);font-family:'Barlow',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:68px;backdrop-filter:blur(10px);box-shadow:0 1px 16px rgba(0,0,0,0.07);}
+    .nav-logo{text-decoration:none;display:flex;align-items:center;}.nav-logo img{height:50px;width:auto;}
+    .nav-links{display:flex;gap:36px;list-style:none;}
+    .nav-links a{color:var(--driftwood);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.14em;text-transform:uppercase;transition:color 0.2s;position:relative;padding-bottom:3px;}
+    .nav-links a::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--ocean);transform:scaleX(0);transition:transform 0.25s;transform-origin:left;}
+    .nav-links a:hover,.nav-links a.active{color:var(--ocean);}
+    .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+
+    .ph{padding:120px 48px 64px;max-width:1160px;margin:0 auto;border-bottom:1px solid var(--border);}
+    .ptag{font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--ocean);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+    .ptag::before{content:'';width:20px;height:2px;background:var(--ocean);}
+    h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(2.5rem,5vw,4rem);line-height:1.05;color:var(--ink);margin-bottom:20px;}
+    h1 em{color:var(--ocean);font-style:italic;}
+    .plead{font-size:1.05rem;color:var(--muted);max-width:580px;line-height:1.75;}
+    h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.8rem,3vw,2.4rem);color:var(--ink);line-height:1.15;margin-bottom:14px;}
+
+    /* SERVICE BLOCKS */
+    .sbody{max-width:1160px;margin:0 auto;padding:80px 48px;}
+    .sblock{display:grid;grid-template-columns:260px 1fr;margin-bottom:3px;background:var(--white);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:box-shadow 0.2s;margin-bottom:16px;}
+    .sblock:hover{box-shadow:0 6px 28px rgba(0,0,0,0.07);}
+    .sside{padding:36px 28px;border-right:1px solid var(--border);background:var(--ocean-light);display:flex;flex-direction:column;justify-content:space-between;}
+    .snum{font-family:'Playfair Display',serif;font-weight:700;font-size:3rem;color:rgba(26,111,168,0.18);line-height:1;margin-bottom:16px;}
+    .sico{width:48px;height:48px;background:var(--white);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+    .sico svg{width:24px;height:24px;stroke:var(--ocean);fill:none;stroke-width:1.7;}
+    .stitle-group{margin-top:20px;}
+    .scat{font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ocean);margin-bottom:4px;}
+    .sname{font-family:'Playfair Display',serif;font-weight:700;font-size:1.35rem;color:var(--ink);line-height:1.15;}
+    .scontent{padding:36px 40px;}
+    .sdesc{font-size:0.95rem;color:var(--text);line-height:1.8;margin-bottom:24px;}
+    .slist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;}
+    .slist li{font-size:0.85rem;color:var(--muted);display:flex;align-items:center;gap:8px;}
+    .slist li::before{content:'';display:block;width:5px;height:5px;background:var(--ocean);border-radius:50%;flex-shrink:0;}
+
+    /* INDUSTRIES */
+    .ind-sec{background:var(--ocean-deep);}
+    .ind-in{max-width:1160px;margin:0 auto;padding:80px 48px;}
+    .ind-in h2{color:#fff;margin-bottom:48px;}
+    .ind-in h2 em{color:var(--gold);font-style:italic;}
+    .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;}
+    .itile{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:28px 16px;text-align:center;transition:background 0.2s,transform 0.2s;}
+    .itile:hover{background:rgba(255,255,255,0.1);transform:translateY(-3px);}
+    .iico{font-size:2rem;margin-bottom:12px;}
+    .iname{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.88rem;text-transform:uppercase;color:rgba(255,255,255,0.82);letter-spacing:0.06em;}
+
+    .wdiv{width:100%;overflow:hidden;line-height:0;}.wdiv svg{display:block;width:100%;}
+    .cta{background:var(--ocean);}
+    .cta-in{max-width:1160px;margin:0 auto;padding:72px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+    .cta-in h2{font-size:2rem;color:#fff;margin-bottom:8px;}.cta-in p{color:rgba(255,255,255,0.72);}
+    .btn-w{background:#fff;color:var(--ocean);padding:15px 38px;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.88rem;letter-spacing:0.1em;text-transform:uppercase;border-radius:3px;white-space:nowrap;transition:background 0.2s,transform 0.15s;display:inline-block;}
+    .btn-w:hover{background:var(--sand);transform:translateY(-2px);}
+
+    footer{background:var(--ink);padding:56px 48px 32px;}
+    .fin{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+    .fin img{height:56px;width:auto;margin-bottom:14px;display:block;}
+    .fbrand p{font-size:0.84rem;color:rgba(255,255,255,0.42);line-height:1.7;max-width:240px;}
+    .fcol h5{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.32);margin-bottom:16px;}
+    .fcol ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .fcol a{color:rgba(255,255,255,0.58);text-decoration:none;font-size:0.88rem;transition:color 0.2s;}
+    .fcol a:hover{color:var(--gold);}
+    .fbot{max-width:1160px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+    .fcopy{font-size:0.76rem;color:rgba(255,255,255,0.28);}
+
+    @media(max-width:900px){
+      nav{padding:0 20px;}
+      .ph,.sbody,.ind-in,.cta-in{padding-left:20px;padding-right:20px;}
+      .sblock{grid-template-columns:1fr;}
+      .sside{border-right:none;border-bottom:1px solid var(--border);padding:24px;}
+      .scontent{padding:24px;}
+      .slist{grid-template-columns:1fr;}
+      .fin{grid-template-columns:1fr 1fr;}
+      footer{padding:40px 20px 24px;}
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html"><img src="logo.png" alt="Coastal RF Communications"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="ph">
+  <div class="ptag">What We Offer</div>
+  <h1>Our <em>Services</em></h1>
+  <p class="plead">Comprehensive two-way radio services from infrastructure to subscriber — built for Cape Cod's public safety, municipal, and commercial communications needs.</p>
+</div>
+
+<div class="sbody">
+  <div class="sblock">
+    <div class="sside">
+      <div><div class="snum">01</div><div class="sico"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div></div>
+      <div class="stitle-group"><div class="scat">Digital Systems</div><div class="sname">P25 Infrastructure</div></div>
+    </div>
+    <div class="scontent">
+      <p class="sdesc">We design, install, and maintain APCO Project 25 digital radio infrastructure for public safety and government agencies. From single-site conventional systems to multi-site trunked networks, we ensure your digital communications backbone is properly engineered and maintained for mission-critical reliability.</p>
+      <ul class="slist">
+        <li>P25 conventional systems</li><li>Multi-site configuration</li>
+        <li>Trunked network support</li><li>ASTRO 25 infrastructure</li>
+        <li>Interoperability setup</li><li>System documentation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sblock">
+    <div class="sside">
+      <div><div class="snum">02</div><div class="sico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg></div></div>
+      <div class="stitle-group"><div class="scat">Infrastructure</div><div class="sname">Repeater Systems</div></div>
+    </div>
+    <div class="scontent">
+      <p class="sdesc">Motorola Quantar and ASTRO 25 repeater installation, alignment, and ongoing maintenance across 800 MHz SMR, VHF, and UHF bands. We perform live fault diagnosis, PA troubleshooting, duplexer alignment, and RSS/CPS configuration — keeping your repeater sites healthy and performing to spec.</p>
+      <ul class="slist">
+        <li>Quantar repeater service</li><li>800 MHz / VHF / UHF</li>
+        <li>PA troubleshooting & repair</li><li>Duplexer alignment</li>
+        <li>RSS configuration</li><li>Feedline & antenna work</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sblock">
+    <div class="sside">
+      <div><div class="snum">03</div><div class="sico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div></div>
+      <div class="stitle-group"><div class="scat">Subscriber</div><div class="sname">Radio Programming</div></div>
+    </div>
+    <div class="scontent">
+      <p class="sdesc">Full-service codeplug management and programming for Motorola APX, XTL, and portable/mobile subscriber radios. Whether it's a single radio, a fleet-wide template change, or a complete system migration, we handle it using the proper Motorola CPS and RSS toolchain — no shortcuts.</p>
+      <ul class="slist">
+        <li>APX portables & mobiles</li><li>XTL mobile radios</li>
+        <li>Codeplug development</li><li>Fleet template management</li>
+        <li>P25 / analog programming</li><li>IMPRES battery management</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sblock">
+    <div class="sside">
+      <div><div class="snum">04</div><div class="sico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div></div>
+      <div class="stitle-group"><div class="scat">Engineering</div><div class="sname">RF System Design</div></div>
+    </div>
+    <div class="scontent">
+      <p class="sdesc">System-level RF engineering services including site surveys, coverage analysis, antenna selection, coaxial cable planning, and duplexer tuning. We use professional test equipment — including the IFR 2975 service monitor and TinySA Ultra — to verify performance to spec before and after installation.</p>
+      <ul class="slist">
+        <li>Site surveys</li><li>Coverage analysis</li>
+        <li>Duplexer tuning</li><li>Antenna system design</li>
+        <li>Coaxial cable selection</li><li>RF performance verification</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sblock">
+    <div class="sside">
+      <div><div class="snum">05</div><div class="sico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div></div>
+      <div class="stitle-group"><div class="scat">Maintenance</div><div class="sname">Service & Repair</div></div>
+    </div>
+    <div class="scontent">
+      <p class="sdesc">Bench repair, field troubleshooting, and depot servicing for Motorola subscriber and infrastructure equipment. From blown finals to board-level faults, we diagnose and repair rather than reflexively replace — saving you money and extending equipment life.</p>
+      <ul class="slist">
+        <li>Bench repair & diagnostics</li><li>Field troubleshooting</li>
+        <li>PA repair & replacement</li><li>Alignment & calibration</li>
+        <li>Preventive maintenance</li><li>Loaner equipment available</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="wdiv" style="background:var(--sand);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,30 C360,60 720,0 1080,30 C1260,45 1380,20 1440,30 L1440,60 L0,60 Z" fill="var(--ocean-deep)"/>
+  </svg>
+</div>
+
+<div class="ind-sec">
+  <div class="ind-in">
+    <h2><em>Industries</em> We Serve</h2>
+    <div class="igrid">
+      <div class="itile"><div class="iico">🚒</div><div class="iname">Fire & EMS</div></div>
+      <div class="itile"><div class="iico">🚔</div><div class="iname">Law Enforcement</div></div>
+      <div class="itile"><div class="iico">🏛️</div><div class="iname">Municipal Gov't</div></div>
+      <div class="itile"><div class="iico">🏗️</div><div class="iname">Construction</div></div>
+      <div class="itile"><div class="iico">⚓</div><div class="iname">Marine</div></div>
+      <div class="itile"><div class="iico">🏢</div><div class="iname">Commercial</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wdiv" style="background:var(--ocean-deep);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,20 C480,60 960,0 1440,35 L1440,60 L0,60 Z" fill="var(--ocean)"/>
+  </svg>
+</div>
+
+<div class="cta">
+  <div class="cta-in">
+    <div><h2>Have a Project in Mind?</h2><p>We'll assess your needs and give you a straight recommendation — no upsell, no runaround.</p></div>
+    <a href="contact.html" class="btn-w">Contact Us</a>
+  </div>
+</div>
+
+<footer>
+  <div class="fin">
+    <div class="fbrand"><img src="logo.png" alt="Coastal RF Communications"><p>Professional two-way radio services for Cape Cod and southeastern Massachusetts.</p></div>
+    <div class="fcol"><h5>Navigation</h5><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="fcol"><h5>Services</h5><ul><li><a href="services.html">P25 Infrastructure</a></li><li><a href="services.html">Repeater Systems</a></li><li><a href="services.html">Radio Programming</a></li><li><a href="services.html">RF System Design</a></li></ul></div>
+    <div class="fcol"><h5>Contact</h5><ul><li><a href="contact.html">Cape Cod, MA</a></li><li><a href="contact.html">Get a Quote</a></li></ul></div>
+  </div>
+  <div class="fbot">
+    <span class="fcopy">© 2026 Coastal RF Communications. All rights reserved.</span>
+    <span class="fcopy">Cape Cod, Massachusetts</span>
+  </div>
+</footer>
+</body>
+</html>
